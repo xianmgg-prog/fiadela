@@ -25,8 +25,8 @@ button{font:650 16px Schibsted,Arial,sans-serif;min-height:44px;padding:9px 16px
 @media(max-width:900px){.cols,.top .in{grid-template-columns:minmax(0,1fr)}.cols>div:last-child{order:-1}}
 @media(max-width:480px){.q{grid-template-columns:40px minmax(0,1fr);gap:2px 12px}.q svg{width:40px;height:50px}.q .e{grid-column:2}.q svg{grid-row:1/5}.dia button{flex:1 1 100%}}
 @media(prefers-reduced-motion:no-preference){.tr i{transition:width .3s}}
-</style></head><body>
-<header><p><b>Fiadela Consultoría</b><span>Ejemplo práctico: así funcionaría en tu taller</span></p></header>
+</style><style>.fx{font-weight:700}.fx a,header .fx a{color:inherit;display:inline-block;padding:4px 0;margin-right:18px;text-underline-offset:4px}.fx a:last-child{margin-right:0}div.fx{background:#12336F;color:#fff;padding:7px max(5vw,18px);font-size:16px}</style></head><body>
+<header><p><b>Fiadela Consultoría</b><span>Ejemplo práctico: así funcionaría en tu taller</span><span class="fx"><a href="index.html?l=es#tarefas">Volver a Fiadela</a><a href="demo-presupuestos-gl.html" lang="gl">Galego</a></span></p></header>
 <main><div class="band top"><div class="in"><div><h1>Presupuesto con respuesta</h1><p class="l">Ventanas Brañal envía presupuestos y luego se va a la obra. Este tablero recuerda cuáles siguen sin contestar y deja escrito el mensaje. Alguien del taller lo revisa y lo envía.</p></div>
 <div class="dia"><b id="hoy"></b><div class="row"><button class="m" id="sig">Ir al próximo aviso</button><button id="un">Pasar un día</button><button id="re">Empezar de nuevo</button></div></div></div></div>
 <div class="band"><div class="in cols"><div><h2 id="tot"></h2><p class="key">Cada línea son los días que han pasado. Las marcas rojas indican cuándo toca avisar.</p><div id="lista"></div>

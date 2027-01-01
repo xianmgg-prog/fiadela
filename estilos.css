@@ -146,7 +146,7 @@ figure{margin:0}figcaption{margin-top:8px;font-weight:600;line-height:1.3}
 .di-ia{background:var(--sal);padding:12px 16px;margin:14px 0;font-weight:600}
 .facturas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
 .factura{position:relative;cursor:pointer}.factura input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.factura>span{display:block;border:1px solid var(--ink);padding:12px 14px;font-size:16px}.factura>span span{display:flex;justify-content:space-between}.factura em{font-style:normal}.factura i{font-style:normal;font-variant-numeric:tabular-nums}.factura .tot{font-weight:800;border-top:1px solid;margin-top:5px;padding-top:5px}
+.factura>span{display:block;border:1px solid var(--ink);padding:12px 14px;font-size:16px}.factura>span>span{display:flex;justify-content:space-between}.factura em{font-style:normal;white-space:nowrap}.factura i{font-style:normal;font-variant-numeric:tabular-nums}.factura .tot{font-weight:800;border-top:1px solid;margin-top:5px;padding-top:5px}
 .factura svg{position:absolute;inset:-9px -10px;width:calc(100% + 20px);height:calc(100% + 18px);fill:none;stroke:var(--gr);stroke-width:4;pointer-events:none;overflow:visible}
 .factura path{vector-effect:non-scaling-stroke;stroke-linecap:round}.factura svg{clip-path:inset(-9px 100% -9px -9px);transition:clip-path .4s}.factura input:checked~svg{clip-path:inset(-9px)}
 .factura input:focus-visible+span{outline:3px solid var(--az);outline-offset:2px}
@@ -183,13 +183,15 @@ footer{padding:44px max(5vw,16px) 0;overflow:hidden}footer .in{display:flex;flex
 .acciones{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:20px 0 0}.letra-pequena{font-size:15px;margin-top:14px}
 
 @media(max-width:1080px){header .in{flex-wrap:wrap}#menu-b{display:block}nav{display:none;order:9;width:100%;flex-direction:column;gap:0;padding-bottom:10px}nav.aberto{display:flex}
- .serv-cab{grid-template-columns:minmax(0,1fr) 230px}.reels{grid-template-columns:repeat(5,190px);overflow-x:auto;padding-bottom:12px}#pasos{grid-template-columns:repeat(3,minmax(0,1fr))}.webs{grid-template-columns:1fr 1fr}}
+ .serv-cab{grid-template-columns:minmax(0,1fr) 230px}.reels{grid-template-columns:repeat(5,190px);overflow-x:auto;padding-bottom:12px}#pasos{grid-template-columns:repeat(3,minmax(0,1fr))}.webs{grid-template-columns:1fr 1fr}.p-fases li{grid-template-columns:minmax(0,1fr)}.p-mando{padding-left:36px}}
 @media(max-width:760px){body{font-size:16px}
  .hero .in,.case,.calc,.dud,.con,.p-rella,.p-notas,.obradoiro,.serv-cab{grid-template-columns:minmax(0,1fr)}
  .tacha{max-width:430px;margin:auto;width:100%}header .in{gap:10px}.hero .cta .btn{width:100%}
  .reel-propio{max-width:270px}.nota-prezo{position:static}
  .p-flota{display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:12px;margin-top:18px;padding:10px 18px;border-radius:99px;background:var(--az);color:#fff}.p-flota strong{font-size:24px;line-height:1.2}
  .fio{margin-inline:-4px}.ventana{height:240px}.webs a:hover .ventana:not(.fixa) img{transform:none}}
-@media(max-width:560px){.p-proxectos{grid-template-columns:1fr;gap:10px}.p-proxectos label>span{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 18px}.p-proxectos strong{grid-area:1/2/3;margin:0;font-size:34px}.p-fases li{grid-template-columns:1fr}.p-mando{padding-left:36px}
+@media(max-width:560px){.p-proxectos{grid-template-columns:1fr;gap:10px}.p-proxectos label>span{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 18px}.p-proxectos strong{grid-area:1/2/3;margin:0;font-size:34px}
  #pasos{grid-template-columns:1fr 1fr}.webs{grid-template-columns:1fr}.demos{gap:20px 14px}.facturas{gap:18px 14px}.factura>span{padding:10px;font-size:14.5px}.logo small{display:none}}
+@media(max-width:400px){.factura>span{padding:9px 7px;font-size:13.5px}}
+@media(max-width:350px){.facturas{grid-template-columns:minmax(0,1fr)}header .in{gap:7px}.logo{gap:7px;font-size:18px}.logo svg{width:32px;height:32px}.lg button{min-width:36px;padding:0 5px}#menu-b{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
