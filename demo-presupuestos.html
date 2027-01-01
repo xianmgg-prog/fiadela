@@ -33,14 +33,14 @@ button{font:650 16px Schibsted,Arial,sans-serif;min-height:44px;padding:9px 16px
 <form id="f" style="margin-top:26px"><h3>Añade un presupuesto tuyo</h3><div class="g"><label for="fn">Cliente<input id="fn" maxlength="40" required placeholder="Marta"></label><label for="fw">Trabajo<input id="fw" maxlength="60" required placeholder="Puerta de terraza"></label><label for="fe">Importe (€)<input id="fe" type="number" min="1" max="999999" required placeholder="1450"></label></div><p style="margin-top:12px"><button>Añadir con fecha de hoy</button></p></form></div>
 <div><h2 id="bt" tabindex="-1">Para revisar</h2><p id="av" role="status"></p><div id="band"></div>
 <div style="margin-top:26px"><h3>Cuándo avisar</h3><div class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label for="r0">Primer aviso, día<input id="r0" type="number" min="1" max="28"></label><label for="r1">Segundo aviso, día<input id="r1" type="number" min="2" max="29"></label><label for="r2">Archivar, día<input id="r2" type="number" min="3" max="30"></label></div><p class="key" style="margin-top:10px">Nunca salen más de dos avisos. Si el cliente contesta, se paran.</p></div></div></div></div>
-<div class="band calc"><div class="in"><h2>¿Compensa?</h2><div class="g" id="cg"></div><p class="ver" id="cv" role="status"></p><p id="cd" style="max-width:75ch"></p></div></div>
+<div class="band calc"><div class="in"><h2>¿Cuánto hay en juego?</h2><div class="g" id="cg"></div><p class="ver" id="cv" role="status"></p><p id="cd" style="max-width:75ch"></p></div></div>
 <div class="band"><div class="in lim"><div><h3>Qué decide una persona</h3><p>Si el mensaje sale, qué dice y qué se contesta después. Los precios y los descuentos no los toca la herramienta.</p></div><div><h3>Protección de datos</h3><p>Verde, con contrato de encargo. Usa el nombre, el contacto y el importe de quien pidió el presupuesto, y solo para hablar de ese presupuesto. Si se añadiera publicidad, habría que revisarlo de nuevo.</p></div><div><h3>Seguimos o paramos</h3><p>Ocho semanas de prueba. Seguimos si contestan más clientes que en las ocho anteriores y entra al menos un trabajo que se daba por perdido. Paramos si dos clientes se quejan de los avisos.</p></div><div><h3>Antes de pagar nada</h3><p>Con menos de ocho presupuestos al mes, prueba primero con un recordatorio en el calendario del móvil. Es gratis y puede bastar.</p></div></div></div></main>
 <footer class="band"><div class="in"><p>El taller y sus clientes son inventados. Este ejemplo funciona con reglas fijas y textos escritos de antemano: no usa IA, no envía mensajes y no guarda nada. En un piloto, la IA adaptaría cada borrador al trabajo y leería las respuestas; contar los días seguiría siendo una regla. Los importes son estimaciones.</p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eu=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:'always'})+' €',pl=(n,a,b)=>n+' '+(n===1?a:b);
 const D0=new Date(2027,0,11),fecha=d=>{const x=new Date(D0);x.setDate(x.getDate()+d);return x};
 // r: contestación que simula el ejemplo. t = tras qué aviso, d = días después
-const I=()=>({h:0,R:[4,10,20],k:[25,350,1280,80],av:'',Q:[
+const I=()=>({h:0,R:[4,10,20],k:[25,350],av:'',Q:[
  {n:'Sabela Rial',w:'Cinco ventanas con persiana',e:3240,d:-4,r:{t:1,d:1,x:'Hola, perdonad. Sí, adelante. ¿Cuándo podéis venir a medir?',s:'si'}},
  {n:'Bar O Recuncho',w:'Escaparate y puerta de entrada',e:4870,d:-9,a:1,r:{t:2,d:2,x:'Nos encaja, pero la puerta la querríamos más ancha.',s:'cambio'}},
  {n:'Anxo Vilar',w:'Mosquiteras para tres ventanas',e:310,d:-2,r:{t:1,d:1,x:'Al final lo dejo para el año que viene. Gracias.',s:'no'}},
@@ -74,11 +74,11 @@ $('band').addEventListener('click',e=>{const d=e.target.closest('button')?.datas
  else if(d.n){const q=S.Q[d.n];q.b=null;q.no++;q.u=S.h;S.av=`${q.n} no recibirá este aviso.`}P();$('bt').focus({preventScroll:true})});
 $('f').onsubmit=e=>{e.preventDefault();const n=$('fn').value.trim(),w=$('fw').value.trim();if(!n||!w)return;S.Q.unshift({id:0,n,w,e:+$('fe').value,d:S.h,a:0,no:0,b:null,s:'espera',r:{t:1,d:1,x:'Me interesa. ¿Se puede pagar en dos veces?',s:'cambio'}});S.Q.forEach((q,i)=>q.id=i);S.av=`Presupuesto de ${n} añadido. El primer aviso toca dentro de ${pl(S.R[0],'día','días')}.`;e.target.reset();P()};
 [0,1,2].forEach(i=>$('r'+i).onchange=e=>{const v=Math.round(+e.target.value)||[4,10,20][i];S.R[i]=Math.min([28,29,30][i],Math.max(i+1,v));if(S.R[1]<=S.R[0])i?S.R[0]=S.R[1]-1:S.R[1]=S.R[0]+1;if(S.R[2]<=S.R[1])i===2?S.R[1]=S.R[2]-1:S.R[2]=S.R[1]+1;if(S.R[0]>=S.R[1])S.R[0]=S.R[1]-1;e.target.blur();regla();P()});
-const LB=['Presupuestos al mes','Lo que ganas por trabajo (€)','Pago inicial (€)','Cuota al mes (€)'];
+const LB=['Presupuestos al mes','Lo que ganas por trabajo (€)'];
 function K(d){const v=S.k;if(d)$('cg').innerHTML=LB.map((t,i)=>`<label for="k${i}">${t}<input type="number" min="0" id="k${i}" value="${v[i]}"></label>`).join('');
- const c=v[2]+12*v[3],n=v[1]>0?Math.ceil(c/v[1]):0,a=v[0]*12,p=a?n/a*100:0;if(!n||!a){$('cv').textContent='Faltan datos para calcularlo.';$('cd').textContent='';return}
- $('cv').textContent=p<=5?`Con ${pl(n,'trabajo más','trabajos más')} al año se paga.`:p<=10?`En duda: harían falta ${n} trabajos más al año.`:`No lo recomendamos: harían falta ${n} trabajos más al año.`;
- $('cd').textContent=`El primer año cuesta ${eu(c)}. Cubrirlo exige recuperar ${n} de los ${a} presupuestos que envías al año, un ${p.toLocaleString('es-ES',{maximumFractionDigits:1})} %. No prometemos que ocurra: el piloto cuenta cuántos vuelven de verdad.`}
+ const a=v[0]*12;if(!v[1]||!a){$('cv').textContent='Faltan datos para calcularlo.';$('cd').textContent='';return}
+ $('cv').textContent=`Envías ${a} presupuestos al año.`;
+ $('cd').textContent=`Por cada trabajo que recuperes, ganas ${eu(v[1])}. No prometemos que ocurra: el piloto cuenta cuántos vuelven de verdad.`}
 $('cg').addEventListener('input',e=>{S.k[+e.target.id[1]]=Math.max(0,+e.target.value||0);K()});
 const go=d=>{if(d?.Q)S=d;else regla();P();K(1)},hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(go):go();
 }</script></body></html>

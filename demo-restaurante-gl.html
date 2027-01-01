@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%}th{font-size:14px;text-align:left;bord
 <section id="p-lareira"><div class="band top"><div class="in"><h1>Reserva preparada</h1><p>Confirma as mesas do venres e a folla de sala escríbese soa. Se alguén cancela, aparece quen estaba en lista de espera.</p></div></div>
 <div class="band"><div class="in two"><div><div class="box" style="margin-bottom:18px"><label for="nm">Pega a mensaxe dun cliente</label><textarea id="nm" rows="2">Ola, quería mesa para 4 o venres ás 14:30, a nome de Iria. Unha persoa é celíaca.</textarea><p class="row" style="margin:8px 0 0"><button class="m" id="na">Ler e engadir</button><button id="r3">Empezar de novo</button></p><p class="mini" id="ni" role="status"></p></div><h2>Reservas</h2><div id="t3"></div></div>
 <div><div class="hoja"><h2>Venres, mediodía</h2><div class="big" id="k3"></div><h3>Comedor, de 40 prazas</h3><div id="oc"></div><h3 style="margin-top:18px">Antes de abrir</h3><div id="av"></div></div><div class="box" style="margin-top:16px"><h3 id="ct"></h3><textarea id="cx" rows="9" aria-label="Mensaxe de confirmación"></textarea><p class="row" style="margin:8px 0 0"><button id="cc">Copiar</button></p><p class="mini" id="ci" role="status"></p></div></div></div></div></section>
-<div class="band calc"><div class="in"><h2>Compensa?</h2><div class="g" id="cg"></div><div class="ver" role="status"><p id="cv"></p><div class="mini" id="cd"></div></div></div></div>
+<div class="band calc"><div class="in"><h2>Canto tempo recuperas?</h2><div class="g" id="cg"></div><div class="ver" role="status"><p id="cv"></p><div class="mini" id="cd"></div></div></div></div>
 <div class="band"><div class="in lim" id="lim"></div></div></main>
 <footer class="band"><div class="in"><p>Este exemplo funciona con regras fixas e textos escritos de antemán. Non usa IA, non envía mensaxes e non garda nada. Nun piloto, a IA lería os correos e documentos e redactaría os borradores; as sumas e as comparacións seguirían sendo regras. As horas e os importes son estimacións: axústanse cos teus datos e mídense durante o piloto.</p></div></footer>
 <script>{
@@ -40,7 +40,7 @@ const GLD={lunes:'luns',martes:'martes','miércoles':'mércores',jueves:'xoves',
 const pl=(n,a,b)=>`${nf(n)} ${n===1?a:b}`;
 const I={e:'lareira',
  r:{sel:1,l:[['13:30','Carballo',6,'c',''],['14:00','Pérez Lorenzo',10,'p','Xantar de empresa'],['14:00','Nerea',2,'c',''],['14:30','Domínguez',8,'p',''],['14:30','Yago',4,'p','Alerxia ao marisco'],['15:00','Fariña',12,'c','Aniversario']].map(([h,n,k,s,o])=>({h,n,k,s,o})),w:[{h:'14:30',n:'Uxía',k:5,o:''},{h:'14:00',n:'Teo',k:2,o:''}]},
- k:{lareira:[320,4,50,15,690,60]}};
+ k:{lareira:[320,4,50,15]}};
 let S=cp(I);
 const copy=async(t,o)=>{try{await navigator.clipboard.writeText(t);o.textContent='Copiado.'}catch{o.textContent='Non se puido copiar. Selecciona o texto a man.'}};
 // 3. restaurante
@@ -63,9 +63,9 @@ $('p-lareira').addEventListener('click',e=>{const b=e.target.closest('button');i
 const LB={lareira:['Reservas ao mes','Minutos por reserva']};
 const LI={
  lareira:['Que decide unha persoa','As mesas, os cambios e todo o que teña que ver con alerxias.','Protección de datos','Ámbar: unha alerxia pode ser un dato de saúde. A ferramenta só avisa de que hai que chamar. Un xurista debe velo antes do piloto.','Seguimos ou paramos','Seguimos se en seis semanas se aforran 8 horas ao mes. Paramos se hai unha soa confusión cunha alerxia ou máis de tres queixas polas mensaxes.']};
-function K(draw){const v=S.k[S.e],e=S.e;if(draw)$('cg').innerHTML=[...LB[e],'% de tempo que se libera','Custo da hora (€)','Pagamento inicial (€)','Cota ao mes (€)'].map((t,i)=>`<label for="k${i}">${t}<input type="number" min="0" id="k${i}" value="${v[i]}"></label>`).join('');
- const h=v[0]*v[1]/60/1,l=h*v[2]/100,n=l*v[3]-v[5],m=n>0?v[4]/n:1/0;$('cv').textContent=n<=0?'Non compensa: a cota custa máis ca o tempo que libera.':m<=12?`Compensaría: recuperaríase ${nf(m,1)==='1'?'nun mes':`nuns ${nf(m,1)} meses`}.`:m<=18?`En dúbida: tarda ${nf(m,1)} meses. Só se evita erros caros.`:`Non compensa: tardaría ${nf(m,1)} meses.`;
- $('cd').textContent=`De ${nf(h,1)} horas ao mes liberaríanse ${nf(l,1)}. Valerían ${nf(l*v[3])} € e, quitando a cota, quedarían ${nf(n)} € ao mes. É unha estimación: o piloto confírmaa ou corríxea.`}
+function K(draw){const v=S.k[S.e],e=S.e;if(draw)$('cg').innerHTML=[...LB[e],'% de tempo que se libera','Custo da hora (€)'].map((t,i)=>`<label for="k${i}">${t}<input type="number" min="0" id="k${i}" value="${v[i]}"></label>`).join('');
+ const h=v[0]*v[1]/60/1,l=h*v[2]/100;$('cv').textContent=`Recuperarías ${nf(l,1)==='1'?'unha hora':`unhas ${nf(l,1)} horas`} ao mes.`;
+ $('cd').textContent=`Hoxe a tarefa ocupa ${nf(h,1)} horas ao mes. As que se liberan valen ${nf(l*v[3])} €, segundo o custo da hora que puxeches. É unha estimación: o piloto confírmaa ou corríxea.`}
 $('cg').addEventListener('input',e=>{const i=+e.target.id[1],x=+e.target.value||0,v=Math.max(0,i===2?Math.min(100,x):x);if(v!==x)e.target.value=v;S.k[S.e][i]=v;K()});
 $('lim').innerHTML=[0,2,4].map(i=>`<div><h3>${LI[S.e][i]}</h3><p>${LI[S.e][i+1]}</p></div>`).join('');
 C();K(1);

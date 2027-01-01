@@ -55,7 +55,7 @@ $("tachar").addEventListener("click", () => {
   ta.classList.add("andando"); const t0 = performance.now();
   const paso = n => { const p = Math.min(1, (n - t0) / 550); pon(p * p * (3 - 2 * p)); p < 1 ? requestAnimationFrame(paso) : feito(true); }; requestAnimationFrame(paso);
 });
-$("contalas").addEventListener("click", () => { const q = [...elix]; pide(() => { const l = OP.map((o, i) => b(o[q[i]], L())).map(s => s[0].toLowerCase() + s.slice(1)); return l.slice(0, 3).join(", ") + t(" e ", " y ") + l[3]; }, 0); });
+$("contalas").addEventListener("click", () => { const q = [...elix]; st.auto = () => t("Quitaría de diante: ", "Me quitaría de encima: ") + lista(OP.map((o, i) => b(o[q[i]], L())).map(s => s[0].toLowerCase() + s.slice(1))); st.tar = $("tar").value = st.auto(); vai(0); });
 feito(false);
 
 /* ---------- Negocios ---------- */
@@ -74,15 +74,15 @@ const S = [
  u:["#r-riquina","Ver un reel de aloxamento","Ver un reel de alojamiento"],d:"M12 54L75 10L138 54M28 46V102H122V46M64 102V66H88V102M38 60H54V78H38ZM100 60H112"}];
 const b = (a, i) => a[i] === undefined ? a[0] : a[i], TT = a => T(a[0], a[1]);
 const C = [["min",1,60,1,["Minutos cada vez"],v=>v+" min"],["n",1,120,1,["Veces por semana"],v=>v],["eu",10,45,1,["O que custa unha hora de quen o fai","Lo que cuesta una hora de quien lo hace"],v=>v+" €"],["pc",10,90,5,["Parte que se podería automatizar","Parte que se podría automatizar"],v=>v+" %"]];
-const st = { s: 0, min: 10, n: 60, eu: 18, pc: 60, nom: "", neg: 0, tar: "", own: 0, auto: null, quero: 0 };
+const st = { s: 0, min: 10, n: 60, eu: 18, pc: 60, nom: "", tel: "", prog: "", tar: "", neg: [], axu: [], hor: [], usa: [], can: [], auto: null };
 $("tabs").innerHTML = S.map((s, i) => `<button type="button" data-i="${i}">${TT(s.n)}</button>`).join("");
 $("ctl").innerHTML = C.map(c => `<label><span class="r"><span>${TT(c[4])}</span><output id="o-${c[0]}"></output></span><input type="range" id="${c[0]}" min="${c[1]}" max="${c[2]}" step="${c[3]}"></label>`).join("");
 function caso() {
   const s = S[st.s];
   for (const x of $("tabs").children) x.setAttribute("aria-pressed", +x.dataset.i === st.s);
-  $("case").innerHTML = `<div class="p"><p class="k">${T("O que nos podería contar", "Lo que nos podría contar")}</p><blockquote>«${TT(s.q)}»</blockquote><p>${TT(s.c)}</p><svg class="debuxo" viewBox="0 0 150 110" aria-hidden="true"><path pathLength="1" d="${s.d}"/></svg></div><div class="s"><div><p class="k">${T("Como o resolveriamos", "Cómo lo resolveríamos")}</p><p class="gr">${TT(s.f)}</p></div><div><p class="k">${T("O que segue na túa man", "Lo que sigue en tu mano")}</p><p>${TT(s.y)}</p></div><p class="ligs"><a class="btn claro" href="${s.u[0]}">${T(s.u[1], s.u[2])}</a><a class="lig" href="#calculadora">${T("Calcular canto custa", "Calcular cuánto cuesta")}</a></p></div>`; ligar();
+  $("case").innerHTML = `<div class="p"><p class="k">${T("O que nos podería contar", "Lo que nos podría contar")}</p><blockquote>«${TT(s.q)}»</blockquote><p>${TT(s.c)}</p><svg class="debuxo" viewBox="0 0 150 110" aria-hidden="true"><path pathLength="1" d="${s.d}"/></svg></div><div class="s"><div><p class="k">${T("Como o resolveriamos", "Cómo lo resolveríamos")}</p><p class="gr">${TT(s.f)}</p></div><div><p class="k">${T("O que segue na túa man", "Lo que sigue en tu mano")}</p><p>${TT(s.y)}</p></div><p class="ligs"><a class="btn claro" href="${s.u[0]}">${T(s.u[1], s.u[2])}</a><a class="lig" href="#calculadora">${T("Calcular o tempo que perdo", "Calcular el tiempo que pierdo")}</a></p></div>`; ligar();
 }
-$("tabs").addEventListener("click", e => { const x = e.target.closest("[data-i]"); if (!x) return; st.s = st.neg = +x.dataset.i; [st.min, st.n] = S[st.s].v; st.own = 0; if (st.auto && !st.quero) { st.auto = null; st.tar = $("tar").value = ""; } caso(); calcula(); opcions(); mensaxe(); });
+$("tabs").addEventListener("click", e => { const x = e.target.closest("[data-i]"); if (!x) return; st.s = +x.dataset.i; [st.min, st.n] = S[st.s].v; elixe("neg", [st.s]); elixe("hor", []); if (st.auto) { st.auto = null; st.tar = $("tar").value = ""; } caso(); calcula(); mensaxe(); });
 
 /* ---------- Calculadora ---------- */
 const hs = x => nf(x) + (nf(x) === "1" ? " hora" : " horas");
@@ -93,15 +93,13 @@ function calcula() {
   $("eur").textContent = nf(h * st.eu) + " €";
   $("hrs").innerHTML = T(`${hs(h)} de traballo, ${nf(m, 1) === "1" ? "unha" : "unhas " + nf(m, 1)} ao mes`, `${hs(h)} de trabajo, ${nf(m, 1) === "1" ? "una" : "unas " + nf(m, 1)} al mes`);
   $("tally").innerHTML = conta(cap, "#fff", SAL, AZ) + (k > 60 ? `<b style="align-self:center">+${k - 60}</b>` : "");
-  const euros = rh * st.eu, gr = hw >= 8, q = P[gr ? "tareas" : "pequeno"], total = q.h * q.f.reduce((a, f) => a + f[2], 0), me = Math.ceil(total / (euros / 12) - 1e-9), neto = euros - q.s[0] * 12, mq = Math.ceil(total / (neto / 12) - 1e-9);
-  const non = hw < 2 || me > 24, pz = nf(total) + " €", mes = m => m === 1 ? t("nun mes", "en un mes") : t("nuns ", "en unos ") + m + " meses";
-  const am = l => { const d = R.dataset.l; R.dataset.l = l; const s = [mes(me), neto > 0 && mq <= 60 ? mes(mq) : ""]; R.dataset.l = d; return s; }, [g, e] = [am("gl"), am("es")];
+  const euros = rh * st.eu;
   $("ver").innerHTML = T(`Automatizando o ${st.pc} %, recuperarías <b>${nf(rh)} horas e ${nf(euros)} € ao ano</b> para dedicalos ao teu negocio.`, `Automatizando el ${st.pc} %, recuperarías <b>${nf(rh)} horas y ${nf(euros)} € al año</b> para dedicarlos a tu negocio.`);
-  $("recupera").innerHTML = non ? T('<b>Probablemente non che compensa encargalo.</b> Busca unha tarefa que se repita máis ou, se queredes facelo vós, mira a <a href="#formacion">formación</a>.', '<b>Probablemente no te compensa encargarlo.</b> Busca una tarea que se repita más o, si queréis hacerlo vosotros, mira la <a href="#formacion">formación</a>.')
-    : T(`${gr ? 'Con estas horas encaixa o <a href="#prezos">proxecto completo</a>' : 'Con menos de 8 horas á semana, mellor un <a href="#prezos">encargo pequeno</a>'}: ${pz} sen IVE, que recuperarías <b>${g[0]}</b>. ${g[1] ? `Coa cota de seguimento, de ${q.s[0]} € ao mes, ${g[1]}.` : `A cota de seguimento, de ${q.s[0]} € ao mes, non che compensaría.`}`,
-        `${gr ? 'Con estas horas encaja el <a href="#prezos">proyecto completo</a>' : 'Con menos de 8 horas a la semana, mejor un <a href="#prezos">encargo pequeño</a>'}: ${pz} sin IVA, que recuperarías <b>${e[0]}</b>. ${e[1] ? `Con la cuota de seguimiento, de ${q.s[0]} € al mes, ${e[1]}.` : `La cuota de seguimiento, de ${q.s[0]} € al mes, no te compensaría.`}`);
+  $("recupera").innerHTML = hw < 2 ? T('<b>Probablemente non che compensa encargalo.</b> Busca unha tarefa que se repita máis ou, se queredes facelo vós, mira a <a href="#formacion">formación</a>.', '<b>Probablemente no te compensa encargarlo.</b> Busca una tarea que se repita más o, si queréis hacerlo vosotros, mira la <a href="#formacion">formación</a>.')
+    : hw < 8 ? T('Con menos de 8 horas á semana, o que mellor encaixa é un <a href="#servizo">encargo pequeno</a>.', 'Con menos de 8 horas a la semana, lo que mejor encaja es un <a href="#servizo">encargo pequeño</a>.')
+    : T('Con estas horas encaixa <a href="#servizo">automatizar a tarefa completa</a>.', 'Con estas horas encaja <a href="#servizo">automatizar la tarea completa</a>.');
 }
-$("ctl").addEventListener("input", e => { st[e.target.id] = +e.target.value; st.own = 1; calcula(); mensaxe(); });
+$("ctl").addEventListener("input", e => { st[e.target.id] = +e.target.value; const h = st.min * st.n / 60; elixe("hor", [h < 2 ? 0 : h < 8 ? 1 : 2]); calcula(); mensaxe(); });
 
 /* ---------- Reels, carrusel ---------- */
 const videos = [...D.querySelectorAll("video")];
@@ -112,44 +110,35 @@ cr.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return;
 cr.addEventListener("pointermove", e => { if (cx !== null) cr.scrollLeft = cs + cx - e.clientX; });
 ["pointerup", "pointercancel"].forEach(n => cr.addEventListener(n, () => { cx = null; cr.classList.remove("colle"); }));
 
-/* ---------- Prezos, sen IVE ---------- */
-const DG = ["Diagnóstico"], LZ = ["Lanzamento", "Lanzamiento"], CP = ["Construción e proba", "Construcción y prueba"];
+/* ---------- Como é o servizo ---------- */
+const DG = ["Diagnóstico"], LZ = ["Lanzamento", "Lanzamiento"], CP = ["Construción e proba", "Construcción y prueba"], SG = ["Seguimento mensual, sen data de fin", "Seguimiento mensual, sin fecha de fin"], LI = ["Licenzas de programas e viaxes", "Licencias de programas y viajes"];
 const P = {
- tareas: { h: 80, n: ["Automatizar unha tarefa", "Automatizar una tarea"], m: ["automatizar unha tarefa", "automatizar una tarea"], s: [120, "1,5 h"], c: ["Exemplo: unha tarefa de 8 horas á semana ou máis, como cotexar os albarás dun almacén.", "Ejemplo: una tarea de 8 horas a la semana o más, como cotejar los albaranes de un almacén."], f: [
-  [DG, ["Unha páxina: se compensa, que tarefa e canto aforraría.", "Una página: si compensa, qué tarea y cuánto ahorraría."], 4],
-  [["Medición e deseño", "Medición y diseño"], ["A tarefa medida, o esquema do proceso e o contrato de datos asinado.", "La tarea medida, el esquema del proceso y el contrato de datos firmado."], 18],
-  [CP, ["A comparación de tempo e erros, antes e despois.", "La comparación de tiempo y errores, antes y después."], 21],
-  [LZ, ["A automatización en uso e unha guía de dúas páxinas.", "La automatización en uso y una guía de dos páginas."], 6]] },
- pequeno: { h: 80, n: ["Un encargo pequeno", "Un encargo pequeño"], m: ["un encargo pequeno para automatizar parte dunha tarefa", "un encargo pequeño para automatizar parte de una tarea"], s: [120, "1,5 h"], c: ["Exemplo: unha parte dunha tarefa de entre 2 e 8 horas á semana, cun programa que xa usas.", "Ejemplo: una parte de una tarea de entre 2 y 8 horas a la semana, con un programa que ya usas."], f: [
-  [DG, ["Unha páxina: se compensa, que parte e canto aforraría.", "Una página: si compensa, qué parte y cuánto ahorraría."], 4],
-  [["Deseño", "Diseño"], ["O esquema do que se fai e do que non, e o contrato de datos asinado.", "El esquema de lo que se hace y lo que no, y el contrato de datos firmado."], 3],
-  [CP, ["A parte elixida funcionando con casos teus.", "La parte elegida funcionando con casos tuyos."], 9],
-  [LZ, ["A automatización en uso e unha guía dunha páxina.", "La automatización en uso y una guía de una página."], 2]] },
- web: { h: 75, n: ["Crear a túa web", "Crear tu web"], m: ["crear a miña web", "crear mi web"], s: [75, "1 h"], c: ["Exemplo: ata cinco páxinas e un formulario. Unha tenda, os pagos ou as reservas levan outro orzamento.", "Ejemplo: hasta cinco páginas y un formulario. Una tienda, los pagos o las reservas llevan otro presupuesto."], f: [
-  [DG, ["A lista pechada de páxinas e de datos que recolle.", "La lista cerrada de páginas y de datos que recoge."], 4],
-  [["Deseño", "Diseño"], ["O deseño aprobado antes de construír.", "El diseño aprobado antes de construir."], 8],
-  [CP, ["A web nun enderezo privado, coa seguridade revisada.", "La web en una dirección privada, con la seguridad revisada."], 9],
-  [LZ, ["A web publicada e as claves nas túas mans.", "La web publicada y las claves en tus manos."], 3]] } };
-let pa, ph, pf;
-const suma = () => ph.reduce((a, h, i) => i <= pf ? a + h : a, 0);
-function prezo() {
-  const n = suma(), base = n * pa.h; let l = `<tr><th scope="row">${T("Primeira conversa", "Primera conversación")}</th><td>30 min</td><td>${T("De balde", "Gratis")}</td></tr>`;
-  pa.f.forEach((f, i) => { const li = $("p-fases").children[i], si = i <= pf, r = li.querySelector("[type=range]"); li.classList.toggle("fora", !si); li.querySelector("[type=checkbox]").checked = si; r.disabled = !si; r.setAttribute("aria-label", t("Horas de ", "Horas de ") + b(f[0], L()).toLowerCase()); li.querySelector("output").textContent = ph[i] + " h"; if (si) l += `<tr><th scope="row">${TT(f[0])}</th><td>${ph[i]} h</td><td>${nf(ph[i] * pa.h)} €</td></tr>`; });
-  $("p-linas").innerHTML = l; $("p-raias").innerHTML = conta(n, AZ, GR, "#fff");
-  $("p-horas").innerHTML = n ? T(`${hs(n)} a ${pa.h} €`) : T("Marca polo menos unha fase para pedir un orzamento.", "Marca al menos una fase para pedir un presupuesto."); $("p-pedir").hidden = !n;
-  $("p-total").textContent = $("p-flota").textContent = nf(base) + " €";
-  $("p-ive").innerHTML = T(`${nf(base * 1.21, 2)} € con IVE`, `${nf(base * 1.21, 2)} € con IVA`);
-}
+ tareas: { n: ["Automatizar unha tarefa", "Automatizar una tarea"], c: ["Por exemplo, cotexar os albarás dun almacén co pedido e coa factura.", "Por ejemplo, cotejar los albaranes de un almacén con el pedido y la factura."], f: [
+  [DG, ["Unha páxina: se compensa, que tarefa e canto tempo aforraría.", "Una página: si compensa, qué tarea y cuánto tiempo ahorraría."]],
+  [["Medición e deseño", "Medición y diseño"], ["A tarefa medida, o esquema do proceso e o contrato de datos asinado.", "La tarea medida, el esquema del proceso y el contrato de datos firmado."]],
+  [CP, ["A comparación de tempo e erros, antes e despois.", "La comparación de tiempo y errores, antes y después."]],
+  [LZ, ["A automatización en uso e unha guía de dúas páxinas.", "La automatización en uso y una guía de dos páginas."]]],
+  i: [["Probas con casos teus", "Pruebas con casos tuyos"], ["Explicación a quen o vai usar", "Explicación a quien lo va a usar"], ["Contrato de protección de datos", "Contrato de protección de datos"], ["Arranxo dos fallos nosos", "Arreglo de los fallos nuestros"]], a: [SG, LI] },
+ pequeno: { n: ["Un encargo pequeno", "Un encargo pequeño"], c: ["Unha parte dunha tarefa, cun programa que xa usas. Por exemplo, deixar escritos os recordatorios.", "Una parte de una tarea, con un programa que ya usas. Por ejemplo, dejar escritos los recordatorios."], f: [
+  [DG, ["Unha páxina: se compensa, que parte e canto tempo aforraría.", "Una página: si compensa, qué parte y cuánto tiempo ahorraría."]],
+  [["Deseño", "Diseño"], ["O esquema do que se fai e do que non, e o contrato de datos asinado.", "El esquema de lo que se hace y lo que no, y el contrato de datos firmado."]],
+  [CP, ["A parte elixida, funcionando con casos teus.", "La parte elegida, funcionando con casos tuyos."]],
+  [LZ, ["A automatización en uso e unha guía dunha páxina.", "La automatización en uso y una guía de una página."]]],
+  i: [["Unha soa parte da tarefa, ben acoutada", "Una sola parte de la tarea, bien acotada"], ["Explicación a quen o vai usar", "Explicación a quien lo va a usar"], ["Contrato de protección de datos", "Contrato de protección de datos"], ["Arranxo dos fallos nosos", "Arreglo de los fallos nuestros"]], a: [SG, LI] },
+ web: { n: ["Crear a túa web", "Crear tu web"], w: 6, c: ["Unha web de ata cinco páxinas e un formulario, pensada para o móbil.", "Una web de hasta cinco páginas y un formulario, pensada para el móvil."], f: [
+  [DG, ["A lista pechada de páxinas e de datos que recolle.", "La lista cerrada de páginas y de datos que recoge."]],
+  [["Deseño", "Diseño"], ["O deseño aprobado antes de construír.", "El diseño aprobado antes de construir."]],
+  [CP, ["A web nun enderezo privado, coa seguridade revisada.", "La web en una dirección privada, con la seguridad revisada."]],
+  [LZ, ["A web publicada e as claves nas túas mans.", "La web publicada y las claves en tus manos."]]],
+  i: [["Ata cinco páxinas e un formulario", "Hasta cinco páginas y un formulario"], ["Versión para móbil", "Versión para móvil"], ["Revisión de seguridade e datos", "Revisión de seguridad y datos"], ["Dominio e contas ao teu nome", "Dominio y cuentas a tu nombre"]], a: [SG, ["Custo do dominio e do aloxamento", "Coste del dominio y del alojamiento"], ["Tenda, pagos ou reservas", "Tienda, pagos o reservas"]] } };
+let pa;
+const li = a => a.map(x => `<li>${TT(x)}</li>`).join("");
 function proxecto(k) {
-  pa = P[k]; ph = pa.f.map(f => f[2]); pf = ph.length - 1;
-  $("p-fases").innerHTML = pa.f.map(f => `<li><label class="p-fase"><input type="checkbox" checked><span><strong>${TT(f[0])}</strong>${TT(f[1])}</span></label><div class="p-mando"><input type="range" min="1" max="${f[2] * 3}" value="${f[2]}"><output></output></div></li>`).join("");
-  [...$("p-fases").children].forEach((li, i) => { li.querySelector("[type=range]").addEventListener("input", e => { ph[i] = +e.target.value; prezo(); }); li.querySelector("[type=checkbox]").addEventListener("change", e => { pf = e.target.checked ? i : i - 1; prezo(); }); });
-  $("p-caso").innerHTML = TT(pa.c); $("p-nome").innerHTML = TT(pa.n);
-  $("p-segue").innerHTML = T(`O <a href="#seguimento">seguimento</a> vai á parte e non ten data de fin: ${pa.s[0]} € ao mes (ata ${pa.s[1]}). Déixalo cando queiras.`, `El <a href="#seguimento">seguimiento</a> va aparte y no tiene fecha de fin: ${pa.s[0]} € al mes (hasta ${pa.s[1]}). Lo dejas cuando quieras.`); prezo();
+  pa = P[k]; $("p-caso").innerHTML = TT(pa.c); $("p-nome").innerHTML = TT(pa.n); $("p-inc").innerHTML = li(pa.i); $("p-ap").innerHTML = li(pa.a);
+  $("p-fases").innerHTML = pa.f.map((f, i) => `<li>${raias(i + 1, AZ, GR, "#fff")}<div><strong>${TT(f[0])}</strong><p>${TT(f[1])}</p></div></li>`).join("");
 }
 D.querySelectorAll("[name=proxecto]").forEach(r => r.addEventListener("change", () => proxecto(r.value)));
-$("p-volver").addEventListener("click", () => proxecto(D.querySelector("[name=proxecto]:checked").value));
-$("p-pedir").addEventListener("click", () => { const p = pa, n = suma(), i = pf; pide(() => { const f = b(p.f[i][0], L()).toLowerCase(), x = b(p.m, L()); return i === p.f.length - 1 ? t(`${x}, con todas as fases: ${hs(n)}, ${nf(n * p.h)} € sen IVE`, `${x}, con todas las fases: ${hs(n)}, ${nf(n * p.h)} € sin IVA`) : t(`${x}, ata a fase de ${f}: ${hs(n)}, ${nf(n * p.h)} € sen IVE`, `${x}, hasta la fase de ${f}: ${hs(n)}, ${nf(n * p.h)} € sin IVA`); }, 1); });
+$("p-pedir").addEventListener("click", () => { if (pa.w) engade(pa.w); vai(0); });
 
 /* ---------- O fío: do nobelo á liña ---------- */
 const PS = [[["Falamos","Hablamos"],["Cóntasnos como traballas e que che quita tempo.","Nos cuentas cómo trabajas y qué te quita tiempo."]],[["Medimos"],["Vemos canto custa hoxe a tarefa. Se non compensa cambiala, paramos aquí.","Vemos cuánto cuesta hoy la tarea. Si no compensa cambiarla, paramos aquí."]],[["Deseñamos","Diseñamos"],["Ensinámosche como quedaría antes de construílo.","Te enseñamos cómo quedaría antes de construirlo."]],[["Construímos e probamos","Construimos y probamos"],["Próbase con casos teus e corríxese o que falle.","Se prueba con casos tuyos y se corrige lo que falle."]],[["Lanzamos"],["Ponse en marcha e aprende a usalo quen o vai usar.","Se pone en marcha y aprende a usarlo quien lo va a usar."]],[["Seguimos contigo"],["Vixiamos, axustamos e comparamos co que medimos ao principio. Sen data de fin, mentres ti queiras.","Vigilamos, ajustamos y comparamos con lo que medimos al principio. Sin fecha de fin, mientras tú quieras."]]];
@@ -170,32 +159,58 @@ $("fio-r").addEventListener("input", e => fio(e.target.value / 100)); fio(0);
 /* ---------- Reto da formación ---------- */
 $("reto").addEventListener("submit", e => { e.preventDefault(); const m = [...e.target.querySelectorAll("input")].map(x => x.checked), ben = m[1] && m[3], mal = m[2];
   $("reto-res").innerHTML = ben && !mal ? T("Atopáchelas. Na L-38, 250 + 52,50 son 302,50 €, non 320,50 €. E a F-210 está repetida: págase unha soa vez.", "Las has encontrado. En la L-38, 250 + 52,50 son 302,50 €, no 320,50 €. Y la F-210 está repetida: se paga una sola vez.") : mal ? T("A T-14 está ben: 80 + 16,80 son 96,80 €. Mira outra vez.", "La T-14 está bien: 80 + 16,80 son 96,80 €. Mira otra vez.") : m[1] ? T("A L-38 está mal sumada. Falta outra: mira os números de factura.", "La L-38 está mal sumada. Falta otra: mira los números de factura.") : m[0] || m[3] ? T("Unha das F-210 sobra, está repetida. Falta outra: volve sumar.", "Una de las F-210 sobra, está repetida. Falta otra: vuelve a sumar.") : T("Hai dúas que non pasarías. Suma os totais e mira os números.", "Hay dos que no pasarías. Suma los totales y mira los números."); });
-$("pedir-formacion").addEventListener("click", () => pide(() => t("formar o meu equipo en IA cun obradoiro de tres horas", "formar a mi equipo en IA con un taller de tres horas"), 1));
+$("pedir-formacion").addEventListener("click", () => { engade(7); vai(0); });
 
 /* ---------- Dúbidas ---------- */
 $("faq").innerHTML = [
 [["Sodes novos. Por que me ía fiar?","Sois nuevos. ¿Por qué me iba a fiar?"],["Non te fíes de entrada: compróbao. Non che imos ensinar opinións inventadas nin prometer porcentaxes. Empezamos por unha tarefa pequena, medimos antes e despois, e ti decides se seguimos.","No te fíes de entrada: compruébalo. No te vamos a enseñar opiniones inventadas ni a prometer porcentajes. Empezamos por una tarea pequeña, medimos antes y después, y tú decides si seguimos."]],
-[["Canto me vai custar?","¿Cuánto me va a costar?"],["Traballamos a 80 € a hora en automatización e a 75 € en webs, sen IVE. O primeiro paso, o diagnóstico dunha tarefa, son 320 €. <a href=\"#prezos\">Calcula o teu proxecto</a>. O prezo pechado dáse por escrito antes de empezar cada fase, e compárase co que che custa hoxe.","Trabajamos a 80 € la hora en automatización y a 75 € en webs, sin IVA. El primer paso, el diagnóstico de una tarea, son 320 €. <a href=\"#prezos\">Calcula tu proyecto</a>. El precio cerrado se da por escrito antes de empezar cada fase, y se compara con lo que te cuesta hoy."]],
-[["O meu negocio é pequeno. Isto é para min?","Mi negocio es pequeño. ¿Esto es para mí?"],["Importa menos o tamaño ca as horas que se repiten. A partir dunhas 8 á semana encaixa un proxecto completo. Entre 2 e 8, un encargo pequeno, de 1.440 € no noso exemplo, ou a <a href=\"#formacion\">formación</a>. Con menos de 2, o máis probable é que non che compense, e dirémoscho.","Importa menos el tamaño que las horas que se repiten. A partir de unas 8 a la semana encaja un proyecto completo. Entre 2 y 8, un encargo pequeño, de 1.440 € en nuestro ejemplo, o la <a href=\"#formacion\">formación</a>. Con menos de 2, lo más probable es que no te compense, y te lo diremos."]],
+[["Canto me vai custar?","¿Cuánto me va a costar?"],["Depende da tarefa, e por iso non poñemos unha cifra aquí. Primeiro escoitámoste e dicímosche se ten sentido. Se o ten, recibes unha proposta por escrito, e ti decides antes de empezar cada fase.","Depende de la tarea, y por eso no ponemos una cifra aquí. Primero te escuchamos y te decimos si tiene sentido. Si lo tiene, recibes una propuesta por escrito, y tú decides antes de empezar cada fase."]],
+[["O meu negocio é pequeno. Isto é para min?","Mi negocio es pequeño. ¿Esto es para mí?"],["Importa menos o tamaño ca as horas que se repiten. A partir dunhas 8 á semana encaixa automatizar a tarefa completa. Entre 2 e 8, un encargo pequeno ou a <a href=\"#formacion\">formación</a>. Con menos de 2, o máis probable é que non che compense, e dirémoscho.","Importa menos el tamaño que las horas que se repiten. A partir de unas 8 a la semana encaja automatizar la tarea completa. Entre 2 y 8, un encargo pequeño o la <a href=\"#formacion\">formación</a>. Con menos de 2, lo más probable es que no te compense, y te lo diremos."]],
 [["Que pasa cos datos dos meus clientes?","¿Qué pasa con los datos de mis clientes?"],["Son teus. Usamos só os que fan falta, asinamos contigo un contrato de protección de datos e dicímosche que ferramentas os tratan. Se algo se pode facer sen datos persoais, faise sen eles.","Son tuyos. Usamos solo los que hacen falta, firmamos contigo un contrato de protección de datos y te decimos qué herramientas los tratan. Si algo se puede hacer sin datos personales, se hace sin ellos."]],
 [["Teño que saber de intelixencia artificial?","¿Tengo que saber de inteligencia artificial?"],["Non. Tes que coñecer o teu negocio, que é o que nós non sabemos. Moitas veces abonda cunha automatización sinxela; a IA úsase cando achega algo, e unha persoa revisa o importante.","No. Tienes que conocer tu negocio, que es lo que nosotros no sabemos. Muchas veces basta con una automatización sencilla; la IA se usa cuando aporta algo, y una persona revisa lo importante."]],
 [["E se deixa de funcionar?","¿Y si deja de funcionar?"],["Escríbesnos e tes unha primeira resposta en dous días laborables como moito. Se o fallo é noso, arranxámolo sen custo. O seguimento mensual non ten data de fin: <a href=\"#seguimento\">mira que inclúe</a>.","Nos escribes y tienes una primera respuesta en dos días laborables como máximo. Si el fallo es nuestro, lo arreglamos sin coste. El seguimiento mensual no tiene fecha de fin: <a href=\"#seguimento\">mira qué incluye</a>."]],
 [["E se un día deixamos de traballar xuntos?","¿Y si un día dejamos de trabajar juntos?"],["O dominio, o aloxamento e as contas están ao teu nome desde o principio. O seguimento mensual déixalo cando queiras.","El dominio, el alojamiento y las cuentas están a tu nombre desde el principio. El seguimiento mensual lo dejas cuando quieras."]]
 ].map((r, i) => `<details${i ? "" : " open"}><summary>${TT(r[0])}</summary><p>${TT(r[1])}</p></details>`).join("");
 
-/* ---------- Contacto ---------- */
-function opcions() { $("neg").innerHTML = [...S.map(x => x.n), ["Outro", "Otro"]].map((n, i) => `<option value="${i}">${b(n, L())}</option>`).join(""); $("neg").value = st.neg; }
-// Un texto automático gárdase como función para poder traducilo; "quero" distingue o que pide do que quere quitar de diante
-function pide(x, q) { st.auto = x; st.quero = q; st.tar = $("tar").value = x(); mensaxe(); }
-function mensaxe() {
-  const l = L(), n = st.nom.trim(), g = S[st.neg] ? b(S[st.neg].n, l).toLowerCase() : "", a = st.tar.trim() || (S[st.neg] ? S[st.neg].t[l] : "…"), x = nf(st.min * st.n / 60, 1), fin = /[.!?…]$/.test(a) ? "" : ".", own = st.own && !st.auto && !st.quero;
-  const m = l ? `Hola${n ? ", soy " + n : ""}.\n${g ? "Mi negocio: " + g + ".\n" : ""}${st.quero ? "Me interesa" : "Lo que me quitaría de encima:"} ${a}${fin}\n${own ? `Calculo que ${x === "1" ? "es una hora" : `son unas ${x} horas`} a la semana.\n` : ""}¿Lo vemos?` : `Ola${n ? ", son " + n : ""}.\n${g ? "O meu negocio: " + g + ".\n" : ""}${st.quero ? "Interésame" : "O que quitaría de diante:"} ${a}${fin}\n${own ? `Calculo que ${x === "1" ? "é unha hora" : `son unhas ${x} horas`} á semana.\n` : ""}Vémolo?`;
-  $("msg").textContent = m; $("enviar").href = "mailto:urdalia71@gmail.com?subject=" + encodeURIComponent(st.quero ? t("Consulta desde a web", "Consulta desde la web") : t("Unha tarefa que quitaría de diante", "Una tarea que me quitaría de encima")) + "&body=" + encodeURIComponent(m.replace(/\n/g, "\r\n"));
+/* ---------- Cuestionario: cada resposta debuxa unha raia do logo ---------- */
+const Q = {
+ neg: [...S.map(x => x.n), ["Outro", "Otro"]],
+ axu: [["Pasar facturas"], ["Cotexar albarás", "Cotejar albaranes"], ["Responder aos clientes", "Responder a los clientes"], ["Atender WhatsApp e chamadas", "Atender WhatsApp y llamadas"], ["Dar citas ou reservas", "Dar citas o reservas"], ["Facer e seguir orzamentos", "Hacer y seguir presupuestos"], ["Crear ou mellorar a miña web", "Crear o mejorar mi web"], ["Formar o meu equipo en IA", "Formar a mi equipo en IA"], ["Outra cousa", "Otra cosa"]],
+ hor: [["Menos de 2 horas"], ["Entre 2 e 8 horas", "Entre 2 y 8 horas"], ["8 horas ou máis", "8 horas o más"], ["Non o sei", "No lo sé"]],
+ usa: [["Papel"], ["Excel"], ["Un programa de facturación ou xestión", "Un programa de facturación o gestión"], ["Unha axenda ou calendario", "Una agenda o calendario"], ["WhatsApp"], ["Correo"]],
+ can: [["Pola mañá", "Por la mañana"], ["Pola tarde", "Por la tarde"], ["Dáme igual", "Me da igual"]] };
+const fs = [...$("f").querySelectorAll("fieldset")]; let pq = 0, fin = 0;
+for (const k in Q) $("q-" + k).innerHTML = Q[k].map((o, i) => `<label><input type="${k === "axu" || k === "usa" ? "checkbox" : "radio"}" name="${k}" value="${i}"><span>${TT(o)}</span></label>`).join("");
+function elixe(k, v) { st[k] = v; D.getElementsByName(k).forEach(x => x.checked = v.includes(+x.value)); }
+function engade(i) { if (!st.axu.includes(i)) elixe("axu", [...st.axu, i]); }
+function lista(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + t(" e ", " y ") + a[a.length - 1]; }
+function vai(i, foco) {
+  pq = i; if (i === 4) fin = 1; fs.forEach((x, k) => x.hidden = k !== i);
+  $("q-raias").innerHTML = raias(4, "#12336f2e") + raias(i + 1, AZ, GR, "#fff"); $("q-conta").innerHTML = T(`Pregunta ${i + 1} de 5`);
+  $("q-atras").hidden = !i; $("q-segue").hidden = i === 4; $("q-envio").hidden = !fin; $("q-agarda").hidden = !!fin; $("q-erro").innerHTML = "";
+  if (foco) fs[i].querySelector("legend").focus({ preventScroll: true }); mensaxe();
 }
-$("f").addEventListener("input", e => { const i = e.target.id; st[i] = i === "neg" ? +e.target.value : e.target.value; if (i === "tar") { st.auto = null; if (!st.tar.trim()) st.quero = 0; } mensaxe(); });
-$("f").addEventListener("submit", e => e.preventDefault());
+function mensaxe() {
+  const min = (k, i) => { const s = b(Q[k][i], L()); return /^(Excel|WhatsApp)/.test(s) ? s : s[0].toLowerCase() + s.slice(1); }, pt = s => /[.!?…]$/.test(s) ? s : s + ".", v = k => st[k].trim(), m = [];
+  m.push(t("Ola", "Hola") + (v("nom") ? t(", son ", ", soy ") + v("nom") : "") + ".");
+  if (st.neg.length && st.neg[0] < S.length) m.push(t("O meu negocio: ", "Mi negocio: ") + min("neg", st.neg[0]) + ".");
+  const ax = [...st.axu].sort((a, c) => a - c).map(i => min("axu", i)); if (ax.length) m.push(t("Quero axuda con isto: ", "Quiero ayuda con esto: ") + lista(ax) + ".");
+  if (v("tar")) m.push(pt(v("tar")));
+  if (st.hor.length) m.push(st.hor[0] === 3 ? t("Non sei canto tempo nos leva.", "No sé cuánto tiempo nos lleva.") : t("Lévanos ", "Nos lleva ") + min("hor", st.hor[0]) + t(" á semana.", " a la semana."));
+  if (st.usa.length) m.push(t("Agora usamos ", "Ahora usamos ") + lista([...st.usa].sort((a, c) => a - c).map(i => min("usa", i))) + ".");
+  if (v("prog")) m.push(t("Programa: ", "Programa: ") + pt(v("prog")));
+  if (v("tel")) m.push(t("Podedes chamarme ao ", "Podéis llamarme al ") + v("tel") + (st.can.length && st.can[0] < 2 ? t(", mellor ", ", mejor ") + min("can", st.can[0]) : "") + ".");
+  m.push(t("Falamos?", "¿Hablamos?"));
+  const x = m.join("\n"), su = encodeURIComponent(t("Cuestionario da web", "Cuestionario de la web") + (v("nom") ? ": " + v("nom") : "")), co = encodeURIComponent(x.replace(/\n/g, "\r\n"));
+  $("msg").textContent = x; $("enviar").href = `mailto:urdalia71@gmail.com?subject=${su}&body=${co}`; $("gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=urdalia71@gmail.com&su=${su}&body=${co}`;
+}
+$("f").addEventListener("input", e => { const { id, name } = e.target; if (Q[name]) st[name] = [...D.getElementsByName(name)].filter(x => x.checked).map(x => +x.value); else { st[id] = e.target.value; if (id === "tar") st.auto = null; } $("q-erro").innerHTML = ""; mensaxe(); });
+$("f").addEventListener("submit", e => { e.preventDefault(); if (pq === 4) return;
+  const falta = pq === 0 && !st.neg.length ? T("Escolle unha opción para seguir.", "Elige una opción para seguir.") : pq === 1 && !st.axu.length && !st.tar.trim() ? T("Marca polo menos unha ou cóntao coas túas palabras.", "Marca al menos una o cuéntalo con tus palabras.") : "";
+  if (falta) $("q-erro").innerHTML = falta; else vai(pq + 1, 1); });
+$("q-atras").addEventListener("click", () => vai(pq - 1, 1));
 $("copy").addEventListener("click", async () => { let ok = 1; try { await navigator.clipboard.writeText($("msg").textContent); } catch { ok = 0; getSelection().selectAllChildren($("msg")); } $("copy").innerHTML = ok ? T("Copiada", "Copiado") : T("Seleccionada: cópiaa ti", "Seleccionado: cópialo tú"); setTimeout(() => $("copy").innerHTML = T("Copiar a mensaxe", "Copiar el mensaje"), 2500); });
 
-propio = () => { reels(); opcions(); if (pa) prezo(); if (st.auto) st.tar = $("tar").value = st.auto(); mensaxe(); };
-caso(); calcula(); proxecto("tareas"); idioma(R.dataset.l);
+propio = () => { reels(); if (st.auto) st.tar = $("tar").value = st.auto(); mensaxe(); };
+caso(); calcula(); proxecto("tareas"); vai(0); idioma(R.dataset.l);
 })();

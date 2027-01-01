@@ -33,14 +33,14 @@ button{font:650 16px Schibsted,Arial,sans-serif;min-height:44px;padding:9px 16px
 <form id="f" style="margin-top:26px"><h3>Engade un orzamento teu</h3><div class="g"><label for="fn">Cliente<input id="fn" maxlength="40" required placeholder="Marta"></label><label for="fw">Traballo<input id="fw" maxlength="60" required placeholder="Porta de terraza"></label><label for="fe">Importe (€)<input id="fe" type="number" min="1" max="999999" required placeholder="1450"></label></div><p style="margin-top:12px"><button>Engadir con data de hoxe</button></p></form></div>
 <div><h2 id="bt" tabindex="-1">Para revisar</h2><p id="av" role="status"></p><div id="band"></div>
 <div style="margin-top:26px"><h3>Cando avisar</h3><div class="g" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label for="r0">Primeiro aviso, día<input id="r0" type="number" min="1" max="28"></label><label for="r1">Segundo aviso, día<input id="r1" type="number" min="2" max="29"></label><label for="r2">Arquivar, día<input id="r2" type="number" min="3" max="30"></label></div><p class="key" style="margin-top:10px">Nunca saen máis de dous avisos. Se o cliente contesta, páranse.</p></div></div></div></div>
-<div class="band calc"><div class="in"><h2>Compensa?</h2><div class="g" id="cg"></div><p class="ver" id="cv" role="status"></p><p id="cd" style="max-width:75ch"></p></div></div>
+<div class="band calc"><div class="in"><h2>Canto hai en xogo?</h2><div class="g" id="cg"></div><p class="ver" id="cv" role="status"></p><p id="cd" style="max-width:75ch"></p></div></div>
 <div class="band"><div class="in lim"><div><h3>Que decide unha persoa</h3><p>Se a mensaxe sae, que di e que se contesta despois. Os prezos e os descontos non os toca a ferramenta.</p></div><div><h3>Protección de datos</h3><p>Verde, con contrato de encargo. Usa o nome, o contacto e o importe de quen pediu o orzamento, e só para falar dese orzamento. Se se engadise publicidade, habería que revisalo de novo.</p></div><div><h3>Seguimos ou paramos</h3><p>Oito semanas de proba. Seguimos se contestan máis clientes ca nas oito anteriores e entra polo menos un traballo que se daba por perdido. Paramos se dous clientes se queixan dos avisos.</p></div><div><h3>Antes de pagar nada</h3><p>Con menos de oito orzamentos ao mes, proba primeiro cun recordatorio no calendario do móbil. É de balde e pode abondar.</p></div></div></div></main>
 <footer class="band"><div class="in"><p>O taller e os seus clientes son inventados. Este exemplo funciona con regras fixas e textos escritos de antemán: non usa IA, non envía mensaxes e non garda nada. Nun piloto, a IA adaptaría cada borrador ao traballo e lería as respostas; contar os días seguiría sendo unha regra. Os importes son estimacións.</p></div></footer>
 <script>{
 const GLD={lunes:'luns',martes:'martes','miércoles':'mércores',jueves:'xoves',viernes:'venres','sábado':'sábado',domingo:'domingo',enero:'xaneiro',febrero:'febreiro',marzo:'marzo',abril:'abril',mayo:'maio',junio:'xuño',julio:'xullo',agosto:'agosto',septiembre:'setembro',octubre:'outubro',noviembre:'novembro',diciembre:'decembro'};const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eu=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:'always'})+' €',pl=(n,a,b)=>n+' '+(n===1?a:b);
 const D0=new Date(2027,0,11),fecha=d=>{const x=new Date(D0);x.setDate(x.getDate()+d);return x};
 // r: contestación que simula el ejemplo. t = tras qué aviso, d = días después
-const I=()=>({h:0,R:[4,10,20],k:[25,350,1280,80],av:'',Q:[
+const I=()=>({h:0,R:[4,10,20],k:[25,350],av:'',Q:[
  {n:'Sabela Rial',w:'Cinco ventás con persiana',e:3240,d:-4,r:{t:1,d:1,x:'Ola, perdoade. Si, adiante. Cando podedes vir medir?',s:'si'}},
  {n:'Bar O Recuncho',w:'Escaparate e porta de entrada',e:4870,d:-9,a:1,r:{t:2,d:2,x:'Encáixanos, pero a porta queriámola máis ancha.',s:'cambio'}},
  {n:'Anxo Vilar',w:'Mosquiteiras para tres ventás',e:310,d:-2,r:{t:1,d:1,x:'Ao final déixoo para o ano que vén. Grazas.',s:'no'}},
@@ -74,11 +74,11 @@ $('band').addEventListener('click',e=>{const d=e.target.closest('button')?.datas
  else if(d.n){const q=S.Q[d.n];q.b=null;q.no++;q.u=S.h;S.av=`${q.n} non recibirá este aviso.`}P();$('bt').focus({preventScroll:true})});
 $('f').onsubmit=e=>{e.preventDefault();const n=$('fn').value.trim(),w=$('fw').value.trim();if(!n||!w)return;S.Q.unshift({id:0,n,w,e:+$('fe').value,d:S.h,a:0,no:0,b:null,s:'espera',r:{t:1,d:1,x:'Interésame. Pódese pagar en dúas veces?',s:'cambio'}});S.Q.forEach((q,i)=>q.id=i);S.av=`Orzamento de ${n} engadido. O primeiro aviso toca dentro de ${pl(S.R[0],'día','días')}.`;e.target.reset();P()};
 [0,1,2].forEach(i=>$('r'+i).onchange=e=>{const v=Math.round(+e.target.value)||[4,10,20][i];S.R[i]=Math.min([28,29,30][i],Math.max(i+1,v));if(S.R[1]<=S.R[0])i?S.R[0]=S.R[1]-1:S.R[1]=S.R[0]+1;if(S.R[2]<=S.R[1])i===2?S.R[1]=S.R[2]-1:S.R[2]=S.R[1]+1;if(S.R[0]>=S.R[1])S.R[0]=S.R[1]-1;e.target.blur();regla();P()});
-const LB=['Orzamentos ao mes','O que gañas por traballo (€)','Pagamento inicial (€)','Cota ao mes (€)'];
+const LB=['Orzamentos ao mes','O que gañas por traballo (€)'];
 function K(d){const v=S.k;if(d)$('cg').innerHTML=LB.map((t,i)=>`<label for="k${i}">${t}<input type="number" min="0" id="k${i}" value="${v[i]}"></label>`).join('');
- const c=v[2]+12*v[3],n=v[1]>0?Math.ceil(c/v[1]):0,a=v[0]*12,p=a?n/a*100:0;if(!n||!a){$('cv').textContent='Faltan datos para calculalo.';$('cd').textContent='';return}
- $('cv').textContent=p<=5?`Con ${pl(n,'traballo máis','traballos máis')} ao ano págase.`:p<=10?`En dúbida: farían falta ${n} traballos máis ao ano.`:`Non o recomendamos: farían falta ${n} traballos máis ao ano.`;
- $('cd').textContent=`O primeiro ano custa ${eu(c)}. Cubrilo esixe recuperar ${n} dos ${a} orzamentos que envías ao ano, un ${p.toLocaleString('es-ES',{maximumFractionDigits:1})} %. Non prometemos que ocorra: o piloto conta cantos volven de verdade.`}
+ const a=v[0]*12;if(!v[1]||!a){$('cv').textContent='Faltan datos para calculalo.';$('cd').textContent='';return}
+ $('cv').textContent=`Envías ${a} orzamentos ao ano.`;
+ $('cd').textContent=`Por cada traballo que recuperes, gañas ${eu(v[1])}. Non prometemos que ocorra: o piloto conta cantos volven de verdade.`}
 $('cg').addEventListener('input',e=>{S.k[+e.target.id[1]]=Math.max(0,+e.target.value||0);K()});
 const go=d=>{if(d?.Q)S=d;else regla();P();K(1)},hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(go):go();
 }</script></body></html>

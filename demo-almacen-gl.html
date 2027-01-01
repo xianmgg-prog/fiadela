@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%}th{font-size:14px;text-align:left;bord
 <section id="p-tresportos"><div class="band top"><div class="in"><h1>Recepción sen discrepancias</h1><p>Compara o que pediches, o que di o albará e o que contou o almacén. Cambia calquera número: se algo non cadra, salta o aviso.</p></div></div>
 <div class="band"><div class="in two"><div><div class="big" id="k2"></div><div class="ln hd"><span>Produto</span><span>Pedido</span><span>Albará</span><span>Contado</span></div><div id="t2"></div><p class="row" style="margin-top:14px"><button id="er">Meter un erro ao chou</button><button id="r2">Empezar de novo</button></p><p class="mini" id="ei" role="status"></p></div>
 <div><div class="box"><h3>Mensaxe ao provedor</h3><textarea id="ix" rows="13" readonly aria-label="Mensaxe ao provedor"></textarea><div class="row" style="margin-top:8px"><button class="m" id="ic">Copiar</button><button id="cl">Pechar a recepción</button></div><p class="mini" id="ii" role="status"></p></div></div></div></div></section>
-<div class="band calc"><div class="in"><h2>Compensa?</h2><div class="g" id="cg"></div><div class="ver" role="status"><p id="cv"></p><div class="mini" id="cd"></div></div></div></div>
+<div class="band calc"><div class="in"><h2>Canto tempo recuperas?</h2><div class="g" id="cg"></div><div class="ver" role="status"><p id="cv"></p><div class="mini" id="cd"></div></div></div></div>
 <div class="band"><div class="in lim" id="lim"></div></div></main>
 <footer class="band"><div class="in"><p>Este exemplo funciona con regras fixas e textos escritos de antemán. Non usa IA, non envía mensaxes e non garda nada. Nun piloto, a IA lería os correos e documentos e redactaría os borradores; as sumas e as comparacións seguirían sendo regras. As horas e os importes son estimacións: axústanse cos teus datos e mídense durante o piloto.</p></div></footer>
 <script>{
@@ -40,7 +40,7 @@ const GLD={lunes:'luns',martes:'martes','miércoles':'mércores',jueves:'xoves',
 const pl=(n,a,b)=>`${nf(n)} ${n===1?a:b}`;
 const I={e:'tresportos',
  b:{l:[['Aceite de xirasol 5 L',50,50,48,'2027-11'],['Fariña de trigo 25 kg',40,40,40,'2027-08'],['Leite enteiro 1 L',20,240,240,'2027-04'],['Tomate triturado 3 kg',60,72,72,'2028-02'],['Atún en lata 900 g',36,36,36,'2027-01'],['Panos de mesa, caixa',25,25,25,''],['Café en gran 1 kg',30,30,31,'2027-10']].map(([n,p,a,c,f])=>({n,p,a,c,f,d:''}))},
- k:{tresportos:[450,6,50,20,2990,150],}};
+ k:{tresportos:[450,6,50,20],}};
 let S=cp(I);
 const copy=async(t,o)=>{try{await navigator.clipboard.writeText(t);o.textContent='Copiado.'}catch{o.textContent='Non se puido copiar. Selecciona o texto a man.'}};
 // 2. almacén
@@ -60,9 +60,9 @@ const LB={tresportos:['Albarás ao mes','Minutos por albará'],};
 const LI={
  tresportos:['Que decide unha persoa','Aceptar, reclamar ou bloquear cada liña. A ferramenta nunca pecha soa.','Protección de datos','Verde: case non hai datos persoais. Quítanse do albará a sinatura e o nome de quen conduce, e non se mide o persoal.','Seguimos ou paramos','Seguimos se detecta todas as diferenzas de 100 albarás xa revisados. Paramos se se lle escapa unha soa despois de axustala.'],
 };
-function K(draw){const v=S.k[S.e],e=S.e;if(draw)$('cg').innerHTML=[...LB[e],'% de tempo que se libera','Custo da hora (€)','Pagamento inicial (€)','Cota ao mes (€)'].map((t,i)=>`<label for="k${i}">${t}<input type="number" min="0" id="k${i}" value="${v[i]}"></label>`).join('');
- const h=v[0]*v[1]/60/1,l=h*v[2]/100,n=l*v[3]-v[5],m=n>0?v[4]/n:1/0;$('cv').textContent=n<=0?'Non compensa: a cota custa máis ca o tempo que libera.':m<=12?`Compensaría: recuperaríase ${nf(m,1)==='1'?'nun mes':`nuns ${nf(m,1)} meses`}.`:m<=18?`En dúbida: tarda ${nf(m,1)} meses. Só se evita erros caros.`:`Non compensa: tardaría ${nf(m,1)} meses.`;
- $('cd').textContent=`De ${nf(h,1)} horas ao mes liberaríanse ${nf(l,1)}. Valerían ${nf(l*v[3])} € e, quitando a cota, quedarían ${nf(n)} € ao mes. É unha estimación: o piloto confírmaa ou corríxea.`}
+function K(draw){const v=S.k[S.e],e=S.e;if(draw)$('cg').innerHTML=[...LB[e],'% de tempo que se libera','Custo da hora (€)'].map((t,i)=>`<label for="k${i}">${t}<input type="number" min="0" id="k${i}" value="${v[i]}"></label>`).join('');
+ const h=v[0]*v[1]/60/1,l=h*v[2]/100;$('cv').textContent=`Recuperarías ${nf(l,1)==='1'?'unha hora':`unhas ${nf(l,1)} horas`} ao mes.`;
+ $('cd').textContent=`Hoxe a tarefa ocupa ${nf(h,1)} horas ao mes. As que se liberan valen ${nf(l*v[3])} €, segundo o custo da hora que puxeches. É unha estimación: o piloto confírmaa ou corríxea.`}
 $('cg').addEventListener('input',e=>{const i=+e.target.id[1],x=+e.target.value||0,v=Math.max(0,i===2?Math.min(100,x):x);if(v!==x)e.target.value=v;S.k[S.e][i]=v;K()});
 $('lim').innerHTML=[0,2,4].map(i=>`<div><h3>${LI[S.e][i]}</h3><p>${LI[S.e][i+1]}</p></div>`).join('');
 B();K(1);
