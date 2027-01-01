@@ -128,7 +128,7 @@ figure{margin:0}figcaption{margin-top:8px;font-weight:600;line-height:1.3}
 .p-total strong{font:800 clamp(42px,5vw,60px)/1 Figtree;letter-spacing:-.03em;color:var(--az);font-variant-numeric:tabular-nums}
 .p-total svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--gr);stroke-width:3;pointer-events:none}.p-total svg path{vector-effect:non-scaling-stroke;stroke-linecap:round}
 .nota-prezo .btn{margin:16px 0 14px}
-.p-notas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 34px;margin-top:34px}
+.p-notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin-top:34px}.p-notas.tres{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.p-soporte{margin-top:44px}
 .p-flota{display:none}
 
 /* O fío */
@@ -185,12 +185,12 @@ footer{padding:44px max(5vw,16px) 0;overflow:hidden}footer .in{display:flex;flex
 @media(max-width:1080px){header .in{flex-wrap:wrap}#menu-b{display:block}nav{display:none;order:9;width:100%;flex-direction:column;gap:0;padding-bottom:10px}nav.aberto{display:flex}
  .serv-cab{grid-template-columns:minmax(0,1fr) 230px}.reels{grid-template-columns:repeat(5,190px);overflow-x:auto;padding-bottom:12px}#pasos{grid-template-columns:repeat(3,minmax(0,1fr))}.webs{grid-template-columns:1fr 1fr}.p-fases li{grid-template-columns:minmax(0,1fr)}.p-mando{padding-left:36px}}
 @media(max-width:760px){body{font-size:16px}
- .hero .in,.case,.calc,.dud,.con,.p-rella,.p-notas,.obradoiro,.serv-cab{grid-template-columns:minmax(0,1fr)}
+ .hero .in,.case,.calc,.dud,.con,.p-rella,.p-notas,.p-notas.tres,.obradoiro,.serv-cab{grid-template-columns:minmax(0,1fr)}
  .tacha{max-width:430px;margin:auto;width:100%}header .in{gap:10px}.hero .cta .btn{width:100%}
  .reel-propio{max-width:270px}.nota-prezo{position:static}
  .p-flota{display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:12px;margin-top:18px;padding:10px 18px;border-radius:99px;background:var(--az);color:#fff}.p-flota strong{font-size:24px;line-height:1.2}
  .fio{margin-inline:-4px}.ventana{height:240px}.webs a:hover .ventana:not(.fixa) img{transform:none}}
-@media(max-width:560px){.p-proxectos{grid-template-columns:1fr;gap:10px}.p-proxectos label>span{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 18px}.p-proxectos strong{grid-area:1/2/3;margin:0;font-size:34px}
+@media(max-width:560px){.p-proxectos{grid-template-columns:1fr;gap:10px}.p-proxectos label>span{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center;padding:12px 18px}.p-proxectos strong{grid-area:1/2/3;margin:0;font-size:34px}
  #pasos{grid-template-columns:1fr 1fr}.webs{grid-template-columns:1fr}.demos{gap:20px 14px}.facturas{gap:18px 14px}.factura>span{padding:10px;font-size:14.5px}.logo small{display:none}}
 @media(max-width:400px){.factura>span{padding:9px 7px;font-size:13.5px}}
 @media(max-width:350px){.facturas{grid-template-columns:minmax(0,1fr)}header .in{gap:7px}.logo{gap:7px;font-size:18px}.logo svg{width:32px;height:32px}.lg button{min-width:36px;padding:0 5px}#menu-b{padding:0 10px}}
